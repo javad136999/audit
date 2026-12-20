@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1724">
   <meta name="description" content="سامانهٔ حرفه‌ای ثبت و پایش ممیزی سالانهٔ شرکت‌های پتروشیمی عسلویه">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="پایش‌بان">
   <title>سامانه ممیزی پتروشیمی‌های عسلویه</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=previous-rating-20261121">
+  <link rel="stylesheet" href="css/style.css?v=pwa-20261220">
 </head>
 <body>
   <div id="appShell" class="app-shell" hidden>
@@ -23,7 +28,7 @@
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="بازکردن منو">☰</button>
         <div class="crumbs"><span>سامانه ممیزی</span><b>/</b><strong id="pageCrumb">داشبورد</strong></div>
-        <div class="top-actions"><label class="year-select-wrap"><span>سال ممیزی</span><select id="yearSelect" aria-label="انتخاب سال ممیزی"></select></label><button class="btn btn-ghost" id="newYearBtn"><span class="plus">＋</span><span>سال جدید</span></button><div class="save-indicator" id="saveIndicator"><i></i><span>در حال اتصال به Supabase</span></div></div>
+        <div class="top-actions"><button class="install-app-btn" id="installAppBtn" type="button" hidden><span class="install-icon">⇩</span><span>نصب اپ</span></button><label class="year-select-wrap"><span>سال ممیزی</span><select id="yearSelect" aria-label="انتخاب سال ممیزی"></select></label><button class="btn btn-ghost" id="newYearBtn"><span class="plus">＋</span><span>سال جدید</span></button><div class="save-indicator" id="saveIndicator"><i></i><span>در حال اتصال به Supabase</span></div></div>
       </header>
       <main id="main" class="main-content" tabindex="-1"></main>
       <footer class="app-footer"><span>پایش‌بان <b>·</b> سامانهٔ مدیریت ممیزی سالانه</span><span>ثبت مستقیم اطلاعات در جداول Supabase · بدون نیاز به ورود</span></footer>
@@ -36,6 +41,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js?v=shared-db-20261117"></script>
   <script src="js/seed.js"></script>
-  <script src="js/app.js?v=previous-rating-20261121"></script>
+  <script src="js/app.js?v=pwa-20261220"></script>
 </body>
 </html>

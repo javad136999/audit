@@ -32,6 +32,16 @@
   function loadStore(){ try { const v=JSON.parse(localStorage.getItem(KEY)||'null'); return v&&typeof v==='object'?{...structuredClone(defaultState),...v,overrides:v.overrides||{},weightOverrides:v.weightOverrides||{},criteriaOverrides:v.criteriaOverrides||{},comments:v.comments||{},projects:v.projects&&typeof v.projects==='object'?v.projects:{},legacyScores:v.legacyScores&&typeof v.legacyScores==='object'?v.legacyScores:{},deletedCriteria:v.deletedCriteria||[],years:v.years||[...seed.years],addedCriteria:v.addedCriteria||[],addedCompanies:v.addedCompanies||[]}:structuredClone(defaultState); } catch { return structuredClone(defaultState); } }
   function persistLocal(){localStorage.setItem(KEY,JSON.stringify(store));}
   function setCloudStatus(text,state='saved'){const el=$('#saveIndicator');if(!el)return;el.classList.toggle('saved',state==='saved');el.classList.toggle('sync-error',state==='error');el.innerHTML=`<i></i><span>${esc(text)}</span>`;}
+  let deferredInstallPrompt=null;
+  function setupInstallableApp(){
+    const button=$('#installAppBtn');
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(error=>console.warn('Service worker registration failed:',error));
+    const standalone=window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true;
+    if(button&&!standalone)button.hidden=false;
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;if(button){button.hidden=false;button.classList.add('is-ready');}});
+    window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;if(button){button.hidden=true;}toast('پایش‌بان روی دستگاه شما نصب شد.');});
+    button?.addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const result=await deferredInstallPrompt.userChoice;if(result.outcome==='accepted')toast('درخواست نصب ارسال شد.');deferredInstallPrompt=null;return;}toast('برای نصب، گزینهٔ «افزودن به صفحهٔ اصلی» یا «Install app» مرورگر را انتخاب کنید.','info');});
+  }
   function persist(){persistLocal();if(cloudReady){cloudDirty=true;queueCloudSync();}else setCloudStatus('پشتیبان محلی ذخیره شد','saved');}
   function seedRows(){
     const companies=seed.companies.map(c=>({id:c.id,name:c.name,is_active:true}));
@@ -294,5 +304,5 @@
     }
     if(e.key==='Escape')closeModal();
   });
-  startPublicCloud();
+  setupInstallableApp();startPublicCloud();
 })();
