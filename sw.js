@@ -1,11 +1,11 @@
-const CACHE_NAME = 'payeshban-shell-v2';
+const CACHE_NAME = 'payeshban-shell-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
-  '/css/style.css?v=pwa-20261220',
+  '/css/style.css?v=inline-projects-20261220',
   '/js/supabase-config.js?v=shared-db-20261117',
   '/js/seed.js',
-  '/js/app.js?v=pwa-20261220',
+  '/js/app.js?v=inline-projects-20261220',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png'
